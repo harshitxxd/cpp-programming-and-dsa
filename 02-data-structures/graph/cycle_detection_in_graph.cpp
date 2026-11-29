@@ -1,3 +1,13 @@
+/*
+ * File: cycle_detection_in_graph.cpp
+ * Description: Detects whether an undirected graph contains a cycle using both
+ *              DFS and BFS traversals.
+ *
+ * Time Complexity: O(V + E) - each vertex and edge is visited at most once.
+ * Space Complexity: O(V) - visited array and recursion stack or BFS queue.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>

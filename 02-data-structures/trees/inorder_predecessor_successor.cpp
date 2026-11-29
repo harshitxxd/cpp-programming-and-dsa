@@ -1,3 +1,13 @@
+/*
+ * File: inorder_predecessor_successor.cpp
+ * Description: Finds the inorder predecessor and successor of a given key
+ *              in a Binary Search Tree.
+ *
+ * Time Complexity: O(h) - traverses at most the height h of the BST.
+ * Space Complexity: O(1) - iterative search using constant extra pointers.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 using namespace std;

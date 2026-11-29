@@ -1,3 +1,13 @@
+/*
+ * File: build_graph.cpp
+ * Description: Implements an undirected graph using an adjacency list with BFS
+ *              and DFS traversals.
+ *
+ * Time Complexity: O(V + E) - BFS and DFS visit each vertex and edge once.
+ * Space Complexity: O(V + E) - adjacency list, visited array, and traversal queue/stack.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>

@@ -1,3 +1,13 @@
+/*
+ * File: prim_alogrithm.cpp
+ * Description: Computes the minimum spanning tree (MST) cost of a weighted
+ *              undirected graph using Prim's algorithm and a min-heap.
+ *
+ * Time Complexity: O((V + E) log V) - priority queue operations over edges.
+ * Space Complexity: O(V + E) - adjacency list, MST visited array, and min-heap.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>

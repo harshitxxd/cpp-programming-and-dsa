@@ -1,3 +1,13 @@
+/*
+ * File: kriuskal_algorithm.cpp
+ * Description: Computes the minimum spanning tree (MST) cost of a weighted
+ *              undirected graph using Kruskal's algorithm and Union-Find.
+ *
+ * Time Complexity: O(E log E) - dominated by sorting the edge list.
+ * Space Complexity: O(V + E) - edge list and Disjoint Set Union arrays.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<algorithm>

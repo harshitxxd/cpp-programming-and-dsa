@@ -1,3 +1,13 @@
+/*
+ * File: largest_bst_in_bt.cpp
+ * Description: Finds the size of the largest Binary Search Tree (BST) subtree
+ *              within a given Binary Tree using bottom-up postorder traversal.
+ *
+ * Time Complexity: O(n) - visits each node once.
+ * Space Complexity: O(h) - recursion stack proportional to tree height h.
+ *
+ */
+
 #include<iostream>
 using namespace std;
 

@@ -1,3 +1,13 @@
+/*
+ * File: topological_sorting.cpp
+ * Description: Computes a topological ordering of a directed acyclic graph (DAG)
+ *              using DFS and a stack.
+ *
+ * Time Complexity: O(V + E) - each vertex and directed edge is visited once.
+ * Space Complexity: O(V) - visited array, recursion stack, and topological stack.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>

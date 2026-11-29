@@ -1,3 +1,13 @@
+/*
+ * File: disjoint_set_unioin.cpp
+ * Description: Implements a Disjoint Set Union (Union-Find) data structure with
+ *              path compression and union by rank.
+ *
+ * Time Complexity: O(alpha(n)) amortized per find and union operation.
+ * Space Complexity: O(n) - parent and rank arrays for n elements.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 using namespace std;

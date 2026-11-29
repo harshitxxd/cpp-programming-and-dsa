@@ -1,3 +1,13 @@
+/*
+ * File: cylce_detection_in_directed_graph.cpp
+ * Description: Detects whether a directed graph contains a cycle using DFS
+ *              and a recursion-path tracking array.
+ *
+ * Time Complexity: O(V + E) - each vertex and directed edge is visited once.
+ * Space Complexity: O(V) - visited array, recursion-path array, and call stack.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>
