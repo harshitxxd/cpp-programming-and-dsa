@@ -1,3 +1,13 @@
+/*
+ * File: bellman_ford.cpp
+ * Description: Computes single-source shortest paths in a weighted directed
+ *              graph (including negative edge weights) using the Bellman-Ford algorithm.
+ *
+ * Time Complexity: O(V * E) - relaxes all edges across V iterations.
+ * Space Complexity: O(V) - distance array for all vertices.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>

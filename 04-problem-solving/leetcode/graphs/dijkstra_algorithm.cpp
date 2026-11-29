@@ -1,3 +1,13 @@
+/*
+ * File: dijkstra_algorithm.cpp
+ * Description: Computes single-source shortest paths in a weighted graph with
+ *              non-negative edge weights using Dijkstra's algorithm and a min-heap.
+ *
+ * Time Complexity: O((V + E) log V) - each vertex and edge relaxation uses the priority queue.
+ * Space Complexity: O(V + E) - distance array and priority queue entries.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>

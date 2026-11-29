@@ -15,6 +15,7 @@ A collection of C++ examples and problem solutions organized as a learning path:
   recursion/
 02-data-structures/
   arrays-and-vectors/
+  graph/
   linked-lists/
   stacks-and-queues/
   trees/
@@ -44,6 +45,46 @@ and organize them by topic.
 
 All solution files follow `snake_case.cpp` naming and include header comments
 documenting time and space complexity alongside self-contained test cases.
+
+## LeetCode array solutions
+
+The array-problem solutions are in `04-problem-solving/leetcode/arrays/`:
+
+- `container_with_most_water.cpp` calculates the maximum area of water a
+  container can hold between two vertical lines using two pointers.
+- `find_duplicate_number.cpp` finds the repeated number without modifying the
+  input array.
+- `find_missing_and_repeated_values.cpp` finds the repeated and missing values
+  in an `n x n` matrix.
+- `find_missing_and_repeated_values_frequency.cpp` finds repeated and missing
+  matrix values using frequency counting.
+- `four_sum.cpp` finds all unique quadruplets that sum to the target.
+- `gas_station.cpp` finds the unique gas-station start index that allows
+  completing a circular route.
+- `majority_element.cpp` identifies a majority element using the Boyer-Moore
+  voting algorithm.
+- `maximum_subarray_sum.cpp` finds the maximum sum of any contiguous subarray
+  using Kadane's algorithm.
+- `product_of_array_except_self.cpp` returns the product of all elements except
+  the current index without using division.
+- `sliding_window_maximum.cpp` returns the maximum value for every fixed-size
+  sliding window in an array.
+- `stock_buy_and_sell.cpp` calculates the maximum profit from buying and selling
+  a stock once.
+- `subarray_sum_equals_k.cpp` counts non-empty subarrays whose sum equals `k`.
+- `three_sum.cpp` finds all unique triplets in the array that sum to zero.
+- `trapping_rain_water.cpp` calculates trapped rainwater using two-pointer and
+  prefix-maximum approaches.
+- `two_sum.cpp` finds the indices of two numbers that add up to the target.
+
+## LeetCode design solutions
+
+The design-problem solutions are in `04-problem-solving/leetcode/design/`:
+
+- `lru_cache.cpp` implements an LRU cache with average constant-time lookup,
+  insertion, and eviction.
+- `my_queue_using_stacks.cpp` implements a FIFO queue using two stacks.
+- `my_stack_using_queues.cpp` implements a LIFO stack using two queues.
 
 ## LeetCode tree solutions
 
@@ -104,6 +145,46 @@ The graph-problem solutions are in `04-problem-solving/leetcode/graphs/`:
   depth-first search or disjoint set union on the adjacency matrix.
 - `min_cost_to_connect_all_points.cpp` finds the minimum Manhattan-distance
   spanning tree using Prim's algorithm.
+- `bellman_ford.cpp` computes single-source shortest paths in a weighted
+  directed graph (supporting negative weights) using the Bellman-Ford algorithm.
+- `dijkstra_algorithm.cpp` computes single-source shortest paths in a weighted
+  graph with non-negative weights using Dijkstra's algorithm and a min-heap.
+- `kahn_algorithm.cpp` computes a topological ordering of a directed acyclic
+  graph using Kahn's BFS-based indegree algorithm.
+
+## LeetCode math solutions
+
+The math-problem solutions are in `04-problem-solving/leetcode/math/`:
+
+- `count_primes.cpp` counts prime numbers less than `n` using the Sieve of
+  Eratosthenes.
+- `power.cpp` computes a number raised to a power using binary exponentiation.
+
+## LeetCode recursion solutions
+
+The recursion-problem solutions are in `04-problem-solving/leetcode/recursion/`:
+
+- `check_valid_knight_tour.cpp` checks whether a grid describes a valid knight's
+  tour of a chessboard.
+- `combination_sum.cpp` finds combinations of candidate numbers that sum to a
+  target.
+- `fibonacci_number.cpp` computes the `n`th Fibonacci number recursively.
+- `n_queens.cpp` solves the N-Queens problem by placing queens without attacking
+  one another.
+- `palindrome_partitioning.cpp` returns all partitions of a string in which
+  every substring is a palindrome.
+- `permutations.cpp` generates all permutations of the input array.
+- `subset.cpp` generates all subsets of an integer array.
+- `subset2.cpp` generates all distinct subsets of an integer array that may
+  contain duplicates.
+- `sudoku_solver.cpp` solves a Sudoku board using recursive backtracking.
+
+## LeetCode string solutions
+
+The string-problem solutions are in `04-problem-solving/leetcode/strings/`:
+
+- `first_unique_character_in_a_string.cpp` returns the index of the first
+  non-repeating character in a string.
 
 ## Running a Program
 

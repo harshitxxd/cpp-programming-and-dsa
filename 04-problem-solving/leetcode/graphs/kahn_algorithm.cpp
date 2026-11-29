@@ -1,3 +1,13 @@
+/*
+ * File: kahn_algorithm.cpp
+ * Description: Computes a topological ordering of a directed acyclic graph (DAG)
+ *              using Kahn's BFS-based indegree algorithm.
+ *
+ * Time Complexity: O(V + E) - each vertex and outgoing edge is processed once.
+ * Space Complexity: O(V) - indegree array, BFS queue, and result vector.
+ *
+ */
+
 #include<iostream>
 #include<vector>
 #include<list>
