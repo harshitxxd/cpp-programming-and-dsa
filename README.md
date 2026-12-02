@@ -131,6 +131,8 @@ The tree-problem solutions are in `04-problem-solving/leetcode/trees/`:
 
 The graph-problem solutions are in `04-problem-solving/leetcode/graphs/`:
 
+- `cheapest_flights_within_k_stops.cpp` finds the cheapest route with a
+  queue-based search that tracks route costs and stop counts.
 - `number_of_islands.cpp` counts the four-directionally connected groups of
   land using recursive depth-first search.
 - `rotting_oranges.cpp` finds the minimum time for fresh oranges to rot using
