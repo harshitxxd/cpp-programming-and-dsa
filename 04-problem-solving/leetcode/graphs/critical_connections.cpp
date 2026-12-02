@@ -14,24 +14,24 @@
 using namespace std;
 
 class Solution {
-    int timer;
-    vector<int> discovery;
+    int time;
+    vector<int> dt;
     vector<int> low;
 
-    void dfs(int u, int parent, const vector<vector<int>>& adjacency,
-             vector<vector<int>>& bridges) {
-        discovery[u] = low[u] = ++timer;
+    void dfs(int u, int parU, const vector<vector<int>>& adj,
+             vector<vector<int>>& cc) {
+        dt[u] = low[u] = ++time;
 
-        for (int v : adjacency[u]) {
-            if (discovery[v] == -1) {
-                dfs(v, u, adjacency, bridges);
+        for (int v : adj[u]) {
+            if (dt[v] == -1) {
+                dfs(v, u, adj, cc);
                 low[u] = min(low[u], low[v]);
 
-                if (low[v] > discovery[u]) {
-                    bridges.push_back({u, v});
+                if (low[v] > dt[u]) {
+                    cc.push_back({u, v});
                 }
-            } else if (v != parent) {
-                low[u] = min(low[u], discovery[v]);
+            } else if (v != parU) {
+                low[u] = min(low[u], dt[v]);
             }
         }
     }
@@ -39,25 +39,25 @@ class Solution {
 public:
     vector<vector<int>> criticalConnections(
         int n, vector<vector<int>>& connections) {
-        vector<vector<int>> adjacency(n);
-        for (const vector<int>& connection : connections) {
-            int u = connection[0];
-            int v = connection[1];
-            adjacency[u].push_back(v);
-            adjacency[v].push_back(u);
+        vector<vector<int>> adj(n);
+        for (const vector<int>& e : connections) {
+            int u = e[0];
+            int v = e[1];
+            adj[u].push_back(v);
+            adj[v].push_back(u);
         }
 
-        timer = 0;
-        discovery.assign(n, -1);
+        time = 0;
+        dt.assign(n, -1);
         low.assign(n, 0);
 
-        vector<vector<int>> bridges;
+        vector<vector<int>> cc;
         for (int u = 0; u < n; u++) {
-            if (discovery[u] == -1) {
-                dfs(u, -1, adjacency, bridges);
+            if (dt[u] == -1) {
+                dfs(u, -1, adj, cc);
             }
         }
-        return bridges;
+        return cc;
     }
 };
 
