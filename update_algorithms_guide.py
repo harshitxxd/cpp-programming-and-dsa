@@ -396,6 +396,15 @@ def main() -> None:
         "A VS Code background task watches for C++ source changes and regenerates "
         "this guide and the [complete source index](./ALGORITHM_INDEX.md).",
         "",
+        "When local Ollama is installed and running, changed or new `.cpp` files "
+        "also receive a supplemental AI explanation under "
+        "`algorithm-details/auto-generated/`. Hand-written guides are never "
+        "overwritten; generated explanations are linked from the source index.",
+        "",
+        "Install Ollama, then run `ollama pull qwen2.5-coder:7b` once. To generate "
+        "one explanation manually, run "
+        "`python .\\generate_algorithm_details.py .\\path\\to\\file.cpp`.",
+        "",
         "To start it manually, use **Terminal > Run Task > Watch C++ files and update "
         "algorithm guide**. To generate the guide once:",
         "",
@@ -468,6 +477,17 @@ def main() -> None:
             details = f"**{classify(relative)}**"
             if desc != "No description comment found; inspect the source to identify details.":
                 details += f" — {shorten(desc)}"
+            generated_details = (
+                ROOT
+                / "algorithm-details"
+                / "auto-generated"
+                / Path(relative).with_suffix(".md")
+            )
+            if generated_details.is_file():
+                generated_relative = generated_details.relative_to(ROOT).as_posix()
+                details += (
+                    f" - [AI-generated explanation](./{generated_relative})"
+                )
             index_lines.append(f"- [`{path.name}`](./{relative}) — {details}")
         index_lines.append("")
 
