@@ -29,51 +29,51 @@ public:
         adj[u].push_back(v);
     }
 
-    void fillOrder(int node, vector<bool>& visited, stack<int>& order) {
-        visited[node] = true;
-        for (int neighbor : adj[node]) {
-            if (!visited[neighbor]) {
-                fillOrder(neighbor, visited, order);
+    void toposort(int curr, vector<bool>& vis, stack<int>& s) {
+        vis[curr] = true;
+        for (int neighbor : adj[curr]) {
+            if (!vis[neighbor]) {
+                toposort(neighbor, vis, s);
             }
         }
-        order.push(node);
+        s.push(curr);
     }
 
-    void dfs(int node, const vector<vector<int>>& graph, vector<bool>& visited) {
-        visited[node] = true;
-        cout << node << " ";
-        for (int neighbor : graph[node]) {
-            if (!visited[neighbor]) {
-                dfs(neighbor, graph, visited);
+    void dfs(int curr, const vector<vector<int>>& transpose, vector<bool>& vis) {
+        vis[curr] = true;
+        cout << curr << " ";
+        for (int neighbor : transpose[curr]) {
+            if (!vis[neighbor]) {
+                dfs(neighbor, transpose, vis);
             }
         }
     }
 
     void kosaraju() {
-        vector<bool> visited(V, false);
-        stack<int> order;
+        vector<bool> vis(V, false);
+        stack<int> s;
 
-        for (int node = 0; node < V; node++) {
-            if (!visited[node]) {
-                fillOrder(node, visited, order);
+        for (int curr = 0; curr < V; curr++) {
+            if (!vis[curr]) {
+                toposort(curr, vis, s);
             }
         }
 
         vector<vector<int>> transpose(V);
-        for (int node = 0; node < V; node++) {
-            for (int neighbor : adj[node]) {
-                transpose[neighbor].push_back(node);
+        for (int u = 0; u < V; u++) {
+            for (int v : adj[u]) {
+                transpose[v].push_back(u);
             }
         }
 
-        fill(visited.begin(), visited.end(), false);
+        fill(vis.begin(), vis.end(), false);
         cout << "Strongly connected components:" << endl;
 
-        while (!order.empty()) {
-            int node = order.top();
-            order.pop();
-            if (!visited[node]) {
-                dfs(node, transpose, visited);
+        while (!s.empty()) {
+            int curr = s.top();
+            s.pop();
+            if (!vis[curr]) {
+                dfs(curr, transpose, vis);
                 cout << endl;
             }
         }

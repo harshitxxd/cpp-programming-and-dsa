@@ -98,6 +98,35 @@ Kruskal’s algorithm sorts the stored undirected weighted edges from lightest t
 
 This implements Prim’s minimum-spanning-tree algorithm using a min-priority queue of `(edge weight, vertex)` candidates. Starting with `(0, 0)`, it repeatedly takes the cheapest candidate whose vertex is not yet in the tree, marks that vertex, adds the candidate weight, and inserts its outgoing edges to vertices not yet included. The invariant is that the accepted vertices form one connected tree, and the heap contains candidate edges crossing from that tree to its unvisited neighbors; selecting the cheapest such edge is safe for an MST. With a binary heap this is O((V + E) log E), commonly expressed as O(E log V) for a connected simple graph, and O(V + E) auxiliary storage in the worst case. The code starts only from vertex 0 and never checks whether all vertices were reached, so disconnected inputs yield only the component-0 tree cost; it also assumes `V > 0`. Adjacency entries are `(neighbor, weight)`.
 
+### [strongly_connected_graph.cpp](../02-data-structures/graph/strongly_connected_graph.cpp)
+
+This program finds strongly connected components (SCCs) in a directed graph
+with Kosaraju's two-pass depth-first-search algorithm. Two vertices belong to
+the same SCC exactly when each can reach the other. The first DFS (`toposort`)
+visits every vertex, then pushes it onto a stack only after finishing all its
+outgoing descendants. This produces decreasing finish-time order when the
+stack is popped. The program then builds the transpose graph by reversing
+every edge, resets the visited array, and repeatedly starts a DFS from the
+next unvisited vertex popped from the stack. Each such DFS on the transpose
+prints one complete SCC.
+
+The ordering is essential: collapsing each SCC into one vertex forms a DAG.
+The first-pass finish times order these components so the next unassigned
+component can be explored on the transpose without spilling into a component
+that should have been processed separately. Reversing all edges preserves
+reachability within an SCC, while reversing edges between components reverses
+the condensation DAG's direction.
+
+Both passes and the transpose construction take O(V + E) time, for O(V + E)
+total. The adjacency list and transpose together use O(V + E) storage; the
+visited array, finish-time stack, and recursive DFS call stack use O(V)
+additional space. The outer loops cover disconnected graphs. This
+implementation prints the vertices in each component rather than returning a
+collection, and the order of components and vertices within them depends on
+adjacency-list insertion order. It assumes every edge endpoint is in
+`[0, V)`; recursive DFS can also exhaust the call stack on a sufficiently deep
+graph.
+
 ### [topological_sorting.cpp](../02-data-structures/graph/topological_sorting.cpp)
 
 The DFS topological sort marks a vertex, recursively visits each unvisited outgoing neighbor, and pushes the vertex onto a stack only after all descendants finish. Reversing this finishing order by popping the stack places each prerequisite before the vertices reachable from it. The outer loop includes disconnected components. Each vertex and directed edge is processed once, so time is O(V + E); visited state, recursion, and the output stack use O(V) space. This implementation does not detect cycles, so the result is guaranteed to be a topological ordering only when the input is a DAG; for cyclic input it still prints an ordering-like sequence without reporting failure.
